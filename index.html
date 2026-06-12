@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>windbnb</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./scripts/windbnb.js" type="module"></script>
+    <script src="./scripts/main.js" type="module"></script>
+  </head>
+
+  <body class="md:px-6 md:mt-4">
+    <div 
+      id="fondoOpacoModal" 
+      class="hidden fixed top-0 left-0 w-full h-full bg-black/50 z-40 transition-opacity duration-300">
+    </div>
+
+    <div
+      id="modalFiltros"
+      class="hidden fixed top-0 left-0 w-full h-180 md:h-120 bg-white z-50 flex-col p-6 shadow-2xl overflow-y-auto md:px-24 md:py-14">
+      
+      <div
+        id="edit...X"
+        class="flex justify-between items-center mb-4 md:hidden"
+      >
+        <p class="text-xl font-bold">Edit your search</p>
+        <button id="btnCerrar" class="text-2xl font-bold p-2 text-stone-800">
+          X
+        </button>
+      </div>
+
+      <div
+        class="flex-1 bg-transparent rounded-2xl text-center text-stone-400 md:max-w-6xl md:mx-auto md:w-full"
+      >
+        <div>
+          <div class="md:grid md:grid-cols-3 md:gap-x-8 md:items-start">
+            <div
+              id="inputsLocationGuest"
+              class="flex flex-col md:col-span-2 md:grid md:grid-cols-2 md:divide-y-0 md:divide-x border border-stone-200 rounded-2xl shadow-sm bg-white divide-y divide-stone-200 text-left"
+            >
+              <div class="p-3 flex flex-col justify-center">
+                <label class="text-[10px] font-bold text-stone-800 uppercase">
+                  Location
+                </label>
+                <input
+                  id="inputLocation"
+                  type="text"
+                  placeholder="Add location"
+                  class="bg-transparent text-sm text-stone-700 placeholder-stone-400 font-medium focus:outline-none mt-0.5 autofill:shadow-[inset_0_0_0px_1000px_white]"
+                />
+              </div>
+
+              <div class="p-3 flex flex-col justify-center">
+                <label class="text-[10px] font-bold text-stone-800 uppercase">
+                  Guests
+                </label>
+                <input
+                  id="inputGuests"
+                  type="text"
+                  placeholder="Add guests"
+                  class="bg-transparent text-sm text-stone-700 placeholder-stone-400 font-medium focus:outline-none mt-0.5"
+                  readonly
+                />
+              </div>
+            </div>
+
+            <div class="hidden md:flex md:justify-end">
+              
+                <button
+                  id="btnAbrirDesktop"
+                  class="bg-red-500 hover:bg-red-600 text-white py-3 rounded-2xl font-bold w-40 flex items-center justify-center gap-2 shadow-md">
+                  Search
+                </button>
+            </div>
+
+            <div
+              id="btnHuespedes"
+              class="flex md:hidden mt-8 md:mt-4 md:col-start-2 flex-col gap-6 text-left pl-4"
+            >
+              <div class="flex flex-col gap-1">
+                <h3 class="text-sm font-bold text-stone-900">Adults</h3>
+                <p class="text-xs text-stone-400">Ages 13 or above</p>
+
+                <div class="flex items-center gap-4 mt-2">
+                  <button
+                    id="btnRestarAdultos"
+                    class="w-6 h-6 border border-stone-400 rounded flex items-center justify-center text-stone-500 font-bold hover:border-stone-600"
+                  >
+                    -
+                  </button>
+                  <input
+                    id="inputCantidadAdultos"
+                    class="text-sm font-bold w-4 text-center"
+                  />
+                  <button
+                    id="btnSumarAdultos"
+                    class="w-6 h-6 border border-stone-400 rounded flex items-center justify-center text-stone-500 font-bold hover:border-stone-600"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <h3 class="text-sm font-bold text-stone-900">Children</h3>
+                <p class="text-xs text-stone-400">Ages 2 - 12</p>
+
+                <div class="flex items-center gap-4 mt-2">
+                  <button
+                    id="btnRestarNinos"
+                    class="w-6 h-6 border border-stone-400 rounded flex items-center justify-center text-stone-500 font-bold hover:border-stone-600"
+                  >
+                    -
+                  </button>
+                  <input
+                    id="inputCantidadNinos"
+                    class="text-sm font-bold w-4 text-center"
+                  />
+                  <button
+                    id="btnSumarNinos"
+                    class="w-6 h-6 border border-stone-400 rounded flex items-center justify-center text-stone-500 font-bold hover:border-stone-600"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-center md:hidden mt-auto pt-50 ">
+        <button
+          id="btnAbrir"
+          class="mt-4 bg-red-500 text-white py-3 rounded-2xl font-bold w-40"
+        >
+          Search
+        </button>
+      </div>
+    </div>
+
+    <header
+      class="md:flex md:justify-between md:items-center bg-white items-center"
+    >
+      <nav class="h-22 flex items-center px-8">
+        <img
+          class="h-6 mb-2"
+          src="/pf-windbnd/images/icons/logo-f7862584.svg"
+          alt="Logo windbnb"
+        />
+      </nav>
+
+      <section
+        id="filtroSection"
+        class="flex justify-center items-center shadow-md rounded-3xl mx-auto my-4 max-w-87.5 md:max-w-none md:mx-6 md:my-0 divide-x divide-stone-100 border border-stone-100"
+      >
+        <input
+          class="bg-transparent w-32 py-5 text-center text-base text-stone-400"
+          type="text"
+          placeholder=" Add location"
+        />
+
+        <input
+          class="bg-transparent w-32 py-5 text-center text-base text-stone-400"
+          type="text"
+          placeholder=" Add guests"
+        />
+
+        <button>
+          <img
+            class="h-5 w-15"
+            src="/pf-windbnd/images/icons/search.svg"
+            alt="lupa"
+          />
+        </button>
+      </section>
+    </header>
+
+    <main 
+    class="bg-white">
+      <section class="mt-5 flex items-center justify-between px-6 py-3">
+        <h1 class="font-bold text-3xl">Stays in Finland</h1>
+        <p id="contadorStays" class="text-stone-600 text-lg">12+ stays</p>
+      </section>
+
+      <section
+        id="cardsSection"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 p-6 md:gap-6"
+      ></section>
+    </main>
+  </body>
+</html>

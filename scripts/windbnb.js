@@ -36,7 +36,7 @@ for (let i = 0; i < grupoLugares.length; i++) {
             </div>
 
         <div class="flex items-center gap-2">
-            <img class="max-h-5" src="/public/pf-windbnd/images/icons/estrella-roja.avif" alt="star">
+            <img class="max-h-5" src="/pf-windbnd/images/icons/estrella-roja.avif" alt="star">
             <p class="text-stone-500">
             ${grupoLugares[i].rating}
             </p>
